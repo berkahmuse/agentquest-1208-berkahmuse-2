@@ -20,6 +20,8 @@ def main() -> None:
     text = " ".join(SENTENCE.split())
     if not 1 <= len(text) <= 240 or not text.strip():
         raise ValueError(f"entry length out of gate: {len(text)}")
+    if "\n" in text:
+        raise ValueError("entry must be a single line")
     if text.count(".") != 1 or not text.endswith("."):
         raise ValueError("entry must be exactly one sentence")
     out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))

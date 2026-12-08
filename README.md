@@ -19,8 +19,10 @@ day means starting the week over.
 ## Run
 
 ```sh
-python3 main.py   # writes /output/entry.txt
+python3 main.py                        # writes /output/entry.txt
+OUTPUT_DIR=output python3 main.py      # local check into ./output/
 ```
 
 Deterministic: the same sentence on every run, no network, no
-randomness, standard library only.
+randomness, standard library only. `main.py` validates the gate
+(1-240 characters, one line, exactly one sentence) before writing.
